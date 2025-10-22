@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🩸 BLOOD-PEN WILL - 30-Day Handwriting Rebuild</title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Blood-Pen%20Will%22%2C%22short_name%22%3A%22BloodPen%22%2C%22description%22%3A%2230-Day%20Brutal%20Handwriting%20Training%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22000000%22%2C%22theme_color%22%3A%22800000%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg%3D%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+    <meta name="theme-color" content="#800000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <style>
+        :root {
+            --blood-primary: #800000;
+            --blood-secondary: #600000;
+            --blood-accent: #ff0000;
+            --blood-dark: #000000;
+            --blood-glow: #ff4444;
+            --evil-black: #000000;
+            --bone-white: #cccccc;
+            --rotten-gold: #aa8800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000000;
+            color: var(--bone-white);
+            min-height: 100vh;
+            padding: 10px;
+            line-height: 1.4;
+            overflow-x: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+            text-shadow: 2px 2px 4px var(--evil-black);
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+            border: 4px double var(--blood-primary);
+            border-radius: 5px;
+            background: #000000;
+            box-shadow: 
+                0 0 40px var(--blood-glow),
+                inset 0 0 30px rgba(255, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, var(--blood-accent) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--blood-accent) 0%, transparent 50%);
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-bottom: 3px solid var(--blood-primary);
+            background: linear-gradient(90deg, transparent, var(--blood-secondary), transparent);
+            position: relative;
+        }
+
+        h1 {
+            color: var(--blood-accent);
+            font-size: 2rem;
+            font-weight: 900;
+            text-shadow: 
+                0 0 10px var(--blood-glow),
+                0 0 20px var(--blood-glow),
+                0 0 30px var(--blood-accent),
+                2px 2px 0 var(--evil-black),
+                4px 4px 0 var(--blood-dark);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            animation: bloodDrip 4s infinite;
+        }
+
+        @keyframes bloodDrip {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 10px var(--blood-glow),
+                    0 0 20px var(--blood-glow),
+                    2px 2px 0 var(--evil-black),
+                    4px 4px 0 var(--blood-dark);
+            }
+            50% { 
+                text-shadow: 
+                    0 0 15px var(--blood-glow),
+                    0 0 30px var(--blood-accent),
+                    0 0 45px #ff0000,
+                    2px 2px 0 var(--evil-black),
+                    4px 4px 0 var(--blood-dark),
+                    0 2px 10px rgba(255,0,0,0.5);
+            }
+        }
+
+        .subtitle {
+            color: var(--bone-white);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .blood-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--blood-secondary), var(--blood-dark));
+            border: 2px solid var(--blood-primary);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--blood-accent);
+            box-shadow: 0 0 10px var(--blood-accent);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--blood-accent);
+            text-shadow: 0 0 10px var(--blood-glow);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--bone-white);
+            margin-top: 3px;
+            text-transform: uppercase;
+        }
+
+        .progress-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            color: var(--bone-white);
+            text-transform: uppercase;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: var(--blood-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--blood-primary);
+            box-shadow: 
+                inset 0 0 10px rgba(0, 0, 0, 0.8),
+                0 0 10px var(--blood-primary);
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--blood-primary), var(--blood-accent), #ff4444);
+            transition: width 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+            box-shadow: 
+                inset 0 0 10px rgba(255, 255, 255, 0.3),
+                0 0 20px var(--blood-accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: bloodFlow 2s infinite;
+        }
+
+        @keyframes bloodFlow {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .daily-structure {
+            background: linear-gradient(135deg, var(--blood-dark), var(--blood-secondary));
+            border: 2px solid var(--blood-primary);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .structure-title {
+            color: var(--blood-accent);
+            font-size: 1.1rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .time-slot {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 10px;
+            padding: 8px;
+            border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .time-slot:last-child {
+            border-bottom: none;
+        }
+
+        .time {
+            color: var(--blood-accent);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .focus {
+            color: var(--bone-white);
+            font-size: 0.8rem;
+        }
+
+        .duration {
+            color: var(--rotten-gold);
+            font-size: 0.8rem;
+            text-align: right;
+        }
+
+        .days-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .day {
+            background: linear-gradient(135deg, #111111, #000000);
+            border: 2px solid var(--blood-primary);
+            border-radius: 8px;
+            padding: 15px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .day::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--blood-accent), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .day:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 25px rgba(255, 0, 0, 0.4),
+                0 0 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .day:hover::before {
+            opacity: 1;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .day-title {
+            color: var(--blood-accent);
+            font-size: 1.2rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 0 var(--evil-black);
+        }
+
+        .day-metrics {
+            display: flex;
+            gap: 10px;
+        }
+
+        .metric {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .pain-metric {
+            background: linear-gradient(135deg, #330000, #660000);
+            color: var(--blood-accent);
+            box-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+        }
+
+        .growth-metric {
+            background: linear-gradient(135deg, #003300, #006600);
+            color: #00ff00;
+            box-shadow: 0 0 8px rgba(0, 255, 0, 0.3);
+        }
+
+        .target-metric {
+            background: linear-gradient(135deg, #333300, #666600);
+            color: var(--rotten-gold);
+            box-shadow: 0 0 8px rgba(255, 255, 0, 0.3);
+        }
+
+        .day-content {
+            margin-bottom: 15px;
+        }
+
+        .drill {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--blood-primary);
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 8px;
+            position: relative;
+            min-height: 50px;
+        }
+
+        .drill-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--blood-primary);
+            border-radius: 3px;
+            margin-right: 12px;
+            position: relative;
+            cursor: pointer;
+            background: #000000;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .drill-checkbox:checked {
+            background: var(--blood-accent);
+            border-color: var(--blood-accent);
+            box-shadow: 0 0 10px var(--blood-glow);
+        }
+
+        .drill-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: #000000;
+            font-size: 14px;
+            font-weight: 900;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .drill-text {
+            flex: 1;
+            font-size: 0.85rem;
+            color: var(--bone-white);
+            line-height: 1.3;
+        }
+
+        .drill-checkbox:checked + .drill-text {
+            text-decoration: line-through;
+            color: var(--blood-accent);
+            opacity: 0.8;
+        }
+
+        .completion-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .completion-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--blood-primary);
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .completion-label {
+            font-size: 0.7rem;
+            color: var(--bone-white);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .completion-input {
+            width: 100%;
+            padding: 8px;
+            background: #000000;
+            border: 1px solid var(--blood-primary);
+            border-radius: 4px;
+            color: var(--bone-white);
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .completion-input:focus {
+            outline: none;
+            border-color: var(--blood-accent);
+            box-shadow: 0 0 10px var(--blood-glow);
+        }
+
+        .grade-display {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--blood-accent);
+            text-shadow: 0 0 10px var(--blood-glow);
+        }
+
+        .blood-banner {
+            text-align: center;
+            padding: 12px;
+            margin: 15px 0;
+            background: linear-gradient(135deg, rgba(128,0,0,0.3), rgba(255,0,0,0.1));
+            border: 2px solid var(--blood-accent);
+            border-radius: 8px;
+            color: var(--blood-accent);
+            font-weight: 900;
+            text-shadow: 0 0 10px var(--blood-glow);
+            display: none;
+            animation: bloodPulse 2s infinite alternate;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes bloodPulse {
+            0% { 
+                text-shadow: 0 0 5px var(--blood-glow);
+                box-shadow: 0 0 10px var(--blood-accent);
+                transform: scale(1);
+            }
+            100% { 
+                text-shadow: 0 0 20px var(--blood-glow), 0 0 30px var(--blood-accent);
+                box-shadow: 0 0 20px var(--blood-accent), 0 0 30px var(--blood-glow);
+                transform: scale(1.02);
+            }
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 14px;
+            background: linear-gradient(135deg, var(--blood-secondary), #000000);
+            border: 2px solid var(--blood-primary);
+            border-radius: 8px;
+            color: var(--bone-white);
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 2px var(--evil-black);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.5);
+            border-color: var(--blood-accent);
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        .export-btn {
+            background: linear-gradient(135deg, #004400, #000000);
+            border-color: #006600;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #440000, #000000);
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .blood-stats {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            
+            .day-header {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+            
+            .day-metrics {
+                justify-content: center;
+            }
+            
+            .completion-section {
+                grid-template-columns: 1fr;
+            }
+            
+            button {
+                padding: 12px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .blood-drop {
+            position: absolute;
+            pointer-events: none;
+            background: var(--blood-accent);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: bloodFall 3s ease-in infinite;
+        }
+
+        @keyframes bloodFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🩸 BLOOD-PEN</h1>
+            <div class="subtitle">30-DAY HANDWRITING REBUILD - BANGLA + ENGLISH</div>
+            <div class="subtitle">BRUTAL PRECISION TRAINING</div>
+        </header>
+
+        <div class="blood-stats">
+            <div class="stat-box">
+                <div class="stat-value" id="current-day">1</div>
+                <div class="stat-label">CURRENT DAY</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="completion-rate">0%</div>
+                <div class="stat-label">OVERALL COMPLETION</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="total-hours">0</div>
+                <div class="stat-label">TOTAL HOURS</div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <span>BLOOD PROGRESS</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="daily-structure">
+            <div class="structure-title">DAILY BLOOD SCHEDULE</div>
+            <div class="time-slot">
+                <div class="time">05:00 – 05:10</div>
+                <div class="focus">Warm-up + Grip Reset</div>
+                <div class="duration">10 min</div>
+            </div>
+            <div class="time-slot">
+                <div class="time">05:10 – 06:00</div>
+                <div class="focus">Morning Precision Drills</div>
+                <div class="duration">50 min</div>
+            </div>
+            <div class="time-slot">
+                <div class="time">22:00 – 23:30</div>
+                <div class="focus">Evening Speed + Endurance</div>
+                <div class="duration">90 min</div>
+            </div>
+            <div class="time-slot">
+                <div class="time">23:30 – 23:45</div>
+                <div class="focus">Review + Cleanup</div>
+                <div class="duration">15 min</div>
+            </div>
+        </div>
+
+        <div class="blood-banner" id="blood-banner">🩸 PERFECT EXECUTION - BLOOD EARNED 🩸</div>
+
+        <div class="days-container" id="days-container">
+            <!-- Days will be generated here -->
+        </div>
+
+        <div class="controls">
+            <button class="export-btn" id="export-btn">EXPORT BLOOD DATA</button>
+            <button class="reset-btn" id="reset-btn">BLOOD RESET</button>
+        </div>
+    </div>
+
+    <script>
+        // Complete 30-Day Blood Pen Training Plan
+        const trainingPlan = [
+            // Week 1: Foundation
+            {
+                day: 1,
+                drills: [
+                    "200 straight lines on graph paper",
+                    "300 medium circles", 
+                    "English letters a-z (4-rule copy): each 5 lines",
+                    "Bangla vowels (অ to ঔ): 3 lines each",
+                    "10-min word test: write 'discipline' repeatedly"
+                ],
+                metrics: { pain: 2, growth: "Control", target: "≥95% same height" },
+                benchmarks: "0-80=F, 81-120=C, 121-160=B, 161-200=A, 201+=A+"
+            },
+            {
+                day: 2,
+                drills: [
+                    "150 slanted lines",
+                    "300 small tight circles",
+                    "English consonants b-z, 3 lines each",
+                    "Bangla consonants ক-ঞ, 2 lines each", 
+                    "10 min speed: copy short English paragraph"
+                ],
+                metrics: { pain: 2, growth: "Angle Control", target: "100+ words = A" },
+                benchmarks: "Target: 100+ words = A"
+            },
+            {
+                day: 3,
+                drills: [
+                    "150 diagonal lines on graph paper",
+                    "100 wave lines (∿)",
+                    "Copy 1 paragraph English + 1 Bangla",
+                    "5 min finger endurance: air-write alphabet"
+                ],
+                metrics: { pain: 3, growth: "Spacing", target: "Even spacing" },
+                benchmarks: "Focus on consistent spacing"
+            },
+            {
+                day: 4,
+                drills: [
+                    "250 straight lines (both directions)",
+                    "Bangla letters ট-ণ × 3 lines each",
+                    "English uppercase A-Z × 2 lines each",
+                    "10 min timed essay copy (150 words = A)"
+                ],
+                metrics: { pain: 3, growth: "Consistency", target: "150 words = A" },
+                benchmarks: "150 words in 10 min = A grade"
+            },
+            {
+                day: 5,
+                drills: [
+                    "400 micro-circles",
+                    "15 min 'ghost writing' - write alphabet from memory",
+                    "2 paragraphs (Bangla + English) neat copy",
+                    "5 min stretch + shake-out"
+                ],
+                metrics: { pain: 4, growth: "Memory", target: "Perfect form" },
+                benchmarks: "Muscle memory development"
+            },
+            {
+                day: 6,
+                drills: [
+                    "100 horizontal + 100 vertical lines (graph)",
+                    "English word repeat: strength × 200",
+                    "Bangla word repeat: বাংলা × 200", 
+                    "10 min timed free-writing (aim 200+ words)"
+                ],
+                metrics: { pain: 3, growth: "Endurance", target: "200+ words" },
+                benchmarks: "200+ words in 10 min = A+"
+            },
+            {
+                day: 7,
+                drills: [
+                    "Review Day 1-6 sheets → mark A+/B/F zones",
+                    "Rewrite lowest-graded 2 pages until B+",
+                    "20 min nonstop writing, alternate Bangla/English every 5 min"
+                ],
+                metrics: { pain: 5, growth: "Review", target: "All pages B+" },
+                benchmarks: "Stamina test - 20 min nonstop"
+            },
+            // Week 2: Precision
+            {
+                day: 8,
+                drills: [
+                    "250 straight lines (+25%)",
+                    "375 medium circles (+25%)",
+                    "English letters with increased precision",
+                    "10 min mirror-writing practice"
+                ],
+                metrics: { pain: 3, growth: "Precision", target: "Increased counts" },
+                benchmarks: "All counts increased by 25%"
+            },
+            {
+                day: 9,
+                drills: [
+                    "188 slanted lines (+25%)",
+                    "375 small circles (+25%)",
+                    "Advanced Bangla consonants practice",
+                    "15 min mirror-writing"
+                ],
+                metrics: { pain: 3, growth: "Mirror Control", target: "Clean mirror writing" },
+                benchmarks: "Mirror writing proficiency"
+            },
+            {
+                day: 10,
+                drills: [
+                    "Test: 1 page English + 1 page Bangla in 20 min",
+                    "Focus on neat + readable execution",
+                    "Final precision assessment"
+                ],
+                metrics: { pain: 4, growth: "Test Day", target: "A+ grade" },
+                benchmarks: "Neat + readable = A, both + under time = A+"
+            },
+            // Week 3: Speed Phase 1
+            {
+                day: 11,
+                drills: [
+                    "100 warm-up lines + 5 min alphabets",
+                    "3 × 10 min speed rounds (English)",
+                    "Pressure drill: write on plain paper"
+                ],
+                metrics: { pain: 4, growth: "Speed", target: "250 words" },
+                benchmarks: "Speed development phase"
+            },
+            {
+                day: 12,
+                drills: [
+                    "100 warm-up lines + 5 min alphabets", 
+                    "3 × 10 min speed rounds (Bangla)",
+                    "Pressure drill: maintain straight lines"
+                ],
+                metrics: { pain: 4, growth: "Bangla Speed", target: "Consistent speed" },
+                benchmarks: "Bangla speed focus"
+            },
+            {
+                day: 13,
+                drills: [
+                    "100 warm-up lines + 5 min alphabets",
+                    "3 × 10 min speed rounds (mixed)",
+                    "Pressure drill: no guidelines challenge"
+                ],
+                metrics: { pain: 4, growth: "Mixed Speed", target: "Fluid transition" },
+                benchmarks: "Language switching practice"
+            },
+            {
+                day: 14,
+                drills: [
+                    "Weekly reflection and assessment",
+                    "Speed endurance practice",
+                    "15 min non-stop writing sprint"
+                ],
+                metrics: { pain: 4, growth: "Endurance", target: "Sustained speed" },
+                benchmarks: "Mid-program assessment"
+            },
+            {
+                day: 15,
+                drills: [
+                    "Benchmark test: 250 words in 15 min",
+                    "Speed and accuracy final assessment",
+                    "Pressure drill maximum challenge"
+                ],
+                metrics: { pain: 5, growth: "Benchmark", target: "250 words = A+" },
+                benchmarks: "250 words in 15 min = A+"
+            },
+            // Week 4: Speed Phase 2
+            {
+                day: 16,
+                drills: [
+                    "Weight drill: tape coin to pen for 15 min",
+                    "20 min Bangla paragraphs under timer",
+                    "Graph control drills before bed"
+                ],
+                metrics: { pain: 5, growth: "Weight Training", target: "Pen control" },
+                benchmarks: "Weight resistance training"
+            },
+            {
+                day: 17,
+                drills: [
+                    "Weight drill continued - 15 min",
+                    "20 min English notes practice", 
+                    "Advanced line control exercises"
+                ],
+                metrics: { pain: 5, growth: "Strength", target: "Maintain form" },
+                benchmarks: "Strength under pressure"
+            },
+            {
+                day: 18,
+                drills: [
+                    "No-weight recovery practice",
+                    "Mixed language speed drills",
+                    "Endurance building exercises"
+                ],
+                metrics: { pain: 4, growth: "Recovery", target: "Form maintenance" },
+                benchmarks: "Recovery and form focus"
+            },
+            {
+                day: 19,
+                drills: [
+                    "Advanced weight challenges",
+                    "Complex paragraph structures",
+                    "Speed and accuracy balance"
+                ],
+                metrics: { pain: 5, growth: "Advanced", target: "Precision at speed" },
+                benchmarks: "Advanced speed training"
+            },
+            {
+                day: 20,
+                drills: [
+                    "Test: 1 Bangla + 1 English essay (500 words)",
+                    "35 minute time limit challenge",
+                    "Final speed phase assessment"
+                ],
+                metrics: { pain: 5, growth: "Speed Test", target: "500 words = A+" },
+                benchmarks: "500 words in 35 min = A+"
+            },
+            // Week 5: Integration
+            {
+                day: 21,
+                drills: [
+                    "5 min stretch, 10 min control lines",
+                    "Write 3 full exam answers from past papers",
+                    "Ghost write alphabet eyes-closed"
+                ],
+                metrics: { pain: 4, growth: "Integration", target: "Real-world application" },
+                benchmarks: "Exam condition practice"
+            },
+            {
+                day: 22,
+                drills: [
+                    "Morning control routine",
+                    "Copy textbook diagrams labels neatly", 
+                    "Advanced ghost writing exercises"
+                ],
+                metrics: { pain: 4, growth: "Visual Integration", target: "Diagram precision" },
+                benchmarks: "Visual-spatial integration"
+            },
+            {
+                day: 23,
+                drills: [
+                    "Control lines and warm-up",
+                    "Mixed content writing practice",
+                    "Eyes-closed writing challenges"
+                ],
+                metrics: { pain: 4, growth: "Muscle Memory", target: "Blind writing" },
+                benchmarks: "Advanced muscle memory"
+            },
+            {
+                day: 24,
+                drills: [
+                    "Comprehensive review practice",
+                    "Various writing styles integration",
+                    "Speed and precision balance"
+                ],
+                metrics: { pain: 4, growth: "Style Integration", target: "Versatility" },
+                benchmarks: "Multi-style proficiency"
+            },
+            {
+                day: 25,
+                drills: [
+                    "Self-grading for legibility + speed",
+                    "Final integration challenges",
+                    "Comprehensive skill assessment"
+                ],
+                metrics: { pain: 4, growth: "Self-Assessment", target: "Honest grading" },
+                benchmarks: "Final self-assessment"
+            },
+            // Week 6: Endurance Peak
+            {
+                day: 26,
+                drills: [
+                    "30 min nonstop writing (Bangla focus)",
+                    "10 min pen-hold endurance",
+                    "300 tight circles + 150 lines cool-down"
+                ],
+                metrics: { pain: 5, growth: "Bangla Endurance", target: "700+ words" },
+                benchmarks: "700+ total words = A+"
+            },
+            {
+                day: 27,
+                drills: [
+                    "30 min nonstop writing (English focus)", 
+                    "Advanced endurance techniques",
+                    "Recovery and maintenance"
+                ],
+                metrics: { pain: 5, growth: "English Endurance", target: "700+ words" },
+                benchmarks: "English endurance peak"
+            },
+            {
+                day: 28,
+                drills: [
+                    "30 min nonstop writing (mixed)",
+                    "Maximum endurance challenge",
+                    "Final endurance assessment"
+                ],
+                metrics: { pain: 5, growth: "Peak Endurance", target: "700+ words" },
+                benchmarks: "Peak endurance achievement"
+            },
+            // Final Mastery
+            {
+                day: 29,
+                drills: [
+                    "40 min timed test simulation",
+                    "1 Bangla essay + 1 English essay (900 words)",
+                    "Line straightness maintenance practice"
+                ],
+                metrics: { pain: 5, growth: "Simulation", target: "900 words" },
+                benchmarks: "900 words in 40 min = A+"
+            },
+            {
+                day: 30,
+                drills: [
+                    "Final polish and comparison",
+                    "Rewrite Day 1 paragraph for comparison",
+                    "Celebration or repetition decision"
+                ],
+                metrics: { pain: 3, growth: "Mastery", target: "80% improvement" },
+                benchmarks: "Improvement >80% = A+"
+            }
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+        });
+
+        function initializeApp() {
+            generateDays();
+            updateStats();
+        }
+
+        function generateDays() {
+            const container = document.getElementById('days-container');
+            container.innerHTML = '';
+
+            const savedData = JSON.parse(localStorage.getItem('bloodPenData')) || {};
+
+            trainingPlan.forEach(dayPlan => {
+                const dayData = savedData[dayPlan.day] || {
+                    completedDrills: {},
+                    grade: '',
+                    timeSpent: 0,
+                    autoGrade: 'F'
+                };
+
+                const dayElement = createDayElement(dayPlan, dayData);
+                container.appendChild(dayElement);
+                
+                // Set up event listeners for this day
+                setupDayEventListeners(dayPlan.day);
+            });
+        }
+
+        function createDayElement(dayPlan, dayData) {
+            const dayEl = document.createElement('div');
+            dayEl.className = 'day';
+            dayEl.id = `day-${dayPlan.day}`;
+
+            const drillsHTML = dayPlan.drills.map((drill, index) => {
+                const drillId = `day-${dayPlan.day}-drill-${index}`;
+                const isChecked = dayData.completedDrills && dayData.completedDrills[drillId];
+                return `
+                    <div class="drill">
+                        <input type="checkbox" class="drill-checkbox" id="${drillId}" ${isChecked ? 'checked' : ''}>
+                        <label for="${drillId}" class="drill-text">${drill}</label>
+                    </div>
+                `;
+            }).join('');
+
+            dayEl.innerHTML = `
+                <div class="day-header">
+                    <div class="day-title">DAY ${dayPlan.day}</div>
+                    <div class="day-metrics">
+                        <div class="metric pain-metric">🔥${dayPlan.metrics.pain}</div>
+                        <div class="metric growth-metric">📈${dayPlan.metrics.growth}</div>
+                        <div class="metric target-metric">🎯${dayPlan.metrics.target}</div>
+                    </div>
+                </div>
+                <div class="day-content">
+                    ${drillsHTML}
+                    <div class="drill">
+                        <div class="drill-text"><strong>Benchmarks:</strong> ${dayPlan.benchmarks}</div>
+                    </div>
+                </div>
+                <div class="completion-section">
+                    <div class="completion-box">
+                        <div class="completion-label">Time Spent (min)</div>
+                        <input type="number" class="completion-input" id="time-${dayPlan.day}" 
+                               value="${dayData.timeSpent}" min="0" max="300">
+                    </div>
+                    <div class="completion-box">
+                        <div class="completion-label">Auto Grade</div>
+                        <div class="grade-display" id="auto-grade-${dayPlan.day}">${dayData.autoGrade}</div>
+                    </div>
+                </div>
+            `;
+
+            return dayEl;
+        }
+
+        function setupDayEventListeners(day) {
+            // Time input listener
+            const timeInput = document.getElementById(`time-${day}`);
+            if (timeInput) {
+                timeInput.addEventListener('change', () => updateDayData(day));
+            }
+
+            // Drill checkbox listeners
+            trainingPlan[day-1].drills.forEach((_, index) => {
+                const checkbox = document.getElementById(`day-${day}-drill-${index}`);
+                if (checkbox) {
+                    checkbox.addEventListener('change', () => updateDayData(day));
+                }
+            });
+        }
+
+        function updateDayData(day) {
+            const timeSpent = parseInt(document.getElementById(`time-${day}`).value) || 0;
+            
+            // Get completed drills
+            const completedDrills = {};
+            let completedCount = 0;
+            
+            trainingPlan[day-1].drills.forEach((_, index) => {
+                const checkbox = document.getElementById(`day-${day}-drill-${index}`);
+                if (checkbox) {
+                    completedDrills[`day-${day}-drill-${index}`] = checkbox.checked;
+                    if (checkbox.checked) completedCount++;
+                }
+            });
+
+            // Auto-grade calculation
+            const totalDrills = trainingPlan[day-1].drills.length;
+            const completionRatio = completedCount / totalDrills;
+            const timeRatio = Math.min(timeSpent / 165, 1); // 165 min = 2h45m
+            
+            let autoGrade = 'F';
+            
+            if (completionRatio >= 0.9 && timeRatio >= 0.9) autoGrade = 'A+';
+            else if (completionRatio >= 0.8 && timeRatio >= 0.8) autoGrade = 'A';
+            else if (completionRatio >= 0.7 && timeRatio >= 0.7) autoGrade = 'B';
+            else if (completionRatio >= 0.6 && timeRatio >= 0.6) autoGrade = 'C';
+            else if (completionRatio > 0) autoGrade = 'D';
+
+            // Update auto-grade display
+            const gradeElement = document.getElementById(`auto-grade-${day}`);
+            if (gradeElement) {
+                gradeElement.textContent = autoGrade;
+                // Color code the grade
+                if (autoGrade === 'A+') gradeElement.style.color = '#00ff00';
+                else if (autoGrade === 'A') gradeElement.style.color = '#00ff00';
+                else if (autoGrade === 'B') gradeElement.style.color = '#ffff00';
+                else if (autoGrade === 'C') gradeElement.style.color = '#ffaa00';
+                else gradeElement.style.color = '#ff0000';
+            }
+
+            // Save to localStorage
+            const savedData = JSON.parse(localStorage.getItem('bloodPenData')) || {};
+            savedData[day] = {
+                completedDrills,
+                timeSpent,
+                autoGrade,
+                lastUpdated: new Date().toISOString()
+            };
+            localStorage.setItem('bloodPenData', JSON.stringify(savedData));
+
+            updateStats();
+
+            // Show blood banner for perfect days
+            if (autoGrade === 'A+') {
+                showBloodBanner();
+                createBloodDrops(day);
+            }
+        }
+
+        function updateStats() {
+            const savedData = JSON.parse(localStorage.getItem('bloodPenData')) || {};
+            
+            // Calculate current day (first incomplete day)
+            let currentDay = 1;
+            for (let day = 1; day <= 30; day++) {
+                if (!savedData[day] || savedData[day].autoGrade === 'F') {
+                    currentDay = day;
+                    break;
+                }
+            }
+
+            // Calculate completion rate and total hours
+            let completedDays = 0;
+            let totalHours = 0;
+            
+            for (let day = 1; day <= 30; day++) {
+                if (savedData[day] && savedData[day].autoGrade !== 'F') {
+                    completedDays++;
+                    totalHours += (savedData[day].timeSpent || 0) / 60;
+                }
+            }
+
+            const completionRate = Math.round((completedDays / 30) * 100);
+            const progressPercent = Math.round((completedDays / 30) * 100);
+
+            // Update displays
+            document.getElementById('current-day').textContent = currentDay;
+            document.getElementById('completion-rate').textContent = completionRate + '%';
+            document.getElementById('total-hours').textContent = Math.round(totalHours);
+            document.getElementById('progress-percent').textContent = progressPercent + '%';
+            document.getElementById('progress-fill').style.width = progressPercent + '%';
+        }
+
+        function showBloodBanner() {
+            const banner = document.getElementById('blood-banner');
+            banner.style.display = 'block';
+            setTimeout(() => {
+                banner.style.display = 'none';
+            }, 5000);
+        }
+
+        function createBloodDrops(day) {
+            const dayElement = document.getElementById(`day-${day}`);
+            if (!dayElement) return;
+
+            for (let i = 0; i < 8; i++) {
+                createBloodDrop(dayElement);
+            }
+        }
+
+        function createBloodDrop(parent) {
+            const drop = document.createElement('div');
+            drop.className = 'blood-drop';
+            
+            const size = Math.random() * 8 + 4;
+            drop.style.width = `${size}px`;
+            drop.style.height = `${size * 1.3}px`;
+            
+            drop.style.left = `${Math.random() * 100}%`;
+            drop.style.animationDelay = `${Math.random() * 2}s`;
+            
+            parent.appendChild(drop);
+            
+            setTimeout(() => {
+                if (drop.parentNode) {
+                    drop.parentNode.removeChild(drop);
+                }
+            }, 3000);
+        }
+
+        function setupEventListeners() {
+            document.getElementById('export-btn').addEventListener('click', exportData);
+            document.getElementById('reset-btn').addEventListener('click', resetData);
+        }
+
+        function exportData() {
+            const savedData = localStorage.getItem('bloodPenData');
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(savedData || '{}');
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "blood_pen_will_data.json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            document.body.removeChild(downloadAnchorNode);
+        }
+
+        function resetData() {
+            if (confirm('🩸 BLOOD SACRIFICE: ERASE ALL PROGRESS?\n\nTHIS WILL CLEANSE ALL YOUR DATA IN BLOOD.')) {
+                localStorage.removeItem('bloodPenData');
+                initializeApp();
+            }
+        }
+
+        // Prevent context menu for app-like experience
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+</body>
+</html>
